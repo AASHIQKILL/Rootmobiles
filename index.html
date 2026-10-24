@@ -1,813 +1,540 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Root Mobiles - Your Trusted Mobile Store in Coimbatore</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Arial', sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f8f9fa;
-        }
-
-        /* Header */
-        .header {
-            background: linear-gradient(135deg, #1a1a1a 0%, #333333 100%);
-            color: #ffdd00;
-            padding: 1rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 2rem;
-        }
-
-        .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: #ffdd00;
-        }
-
-        .nav-menu {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-
-        .nav-menu a {
-            color: #ffdd00;
-            text-decoration: none;
-            transition: color 0.3s;
-            font-weight: 500;
-        }
-
-        .nav-menu a:hover {
-            color: #fff;
-        }
-
-        .mobile-menu {
-            display: none;
-            background: none;
-            border: none;
-            color: #ffdd00;
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-
-        /* Main Content */
-        .main-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-
-        .page {
-            display: none;
-            animation: fadeIn 0.5s ease-in;
-        }
-
-        .page.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, #1a1a1a 0%, #333333 100%);
-            color: #ffdd00;
-            padding: 4rem 2rem;
-            text-align: center;
-            margin-bottom: 3rem;
-            border-radius: 10px;
-            border: 2px solid #ffdd00;
-        }
-
-        .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            font-weight: 700;
-            color: #ffdd00;
-        }
-
-        .hero p {
-            font-size: 1.3rem;
-            margin-bottom: 2rem;
-            opacity: 0.9;
-            color: #fff;
-        }
-
-        .cta-button {
-            background: #ffdd00;
-            color: #1a1a1a;
-            padding: 1rem 2rem;
-            border: none;
-            border-radius: 5px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s;
-            text-decoration: none;
-            display: inline-block;
-            box-shadow: 0 3px 10px rgba(255, 221, 0, 0.3);
-        }
-
-        .cta-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(255, 221, 0, 0.5);
-            background: #fff;
-        }
-
-        /* Features Grid */
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin: 3rem 0;
-        }
-
-        .feature-card {
-            background: #1a1a1a;
-            padding: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-            text-align: center;
-            transition: transform 0.3s;
-            border: 2px solid #ffdd00;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(255, 221, 0, 0.3);
-        }
-
-        .feature-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            color: #ffdd00;
-        }
-
-        .feature-card h3 {
-            color: #ffdd00;
-            margin-bottom: 1rem;
-        }
-
-        .feature-card p {
-            color: #fff;
-        }
-
-        /* Stats Section */
-        .stats-section {
-            background: #1a1a1a;
-            padding: 3rem 2rem;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-            margin: 3rem 0;
-            border: 2px solid #ffdd00;
-        }
-
-        .stats-section h2 {
-            color: #ffdd00 !important;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            text-align: center;
-        }
-
-        .stat-item {
-            padding: 1rem;
-        }
-
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: bold;
-            color: #ffdd00;
-            display: block;
-        }
-
-        .stat-label {
-            color: #fff;
-            font-size: 1.1rem;
-        }
-
-        /* Photo Gallery */
-        .photo-gallery {
-            background: #1a1a1a;
-            padding: 3rem 2rem;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-            margin: 3rem 0;
-            border: 2px solid #ffdd00;
-        }
-
-        .photo-gallery h2 {
-            color: #ffdd00 !important;
-        }
-
-        .photo-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1rem;
-            margin-top: 2rem;
-        }
-
-        .photo-placeholder {
-            height: 200px;
-            background: #333;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #ffdd00;
-            font-style: italic;
-            border: 2px dashed #ffdd00;
-        }
-
-        /* Contact Info */
-        .contact-info {
-            background: #1a1a1a;
-            padding: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-            margin: 2rem 0;
-            border: 2px solid #ffdd00;
-        }
-
-        .contact-info h2 {
-            color: #ffdd00 !important;
-        }
-
-        .contact-info p {
-            color: #fff;
-        }
-
-        .contact-info ul {
-            color: #fff;
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            padding: 1rem;
-            background: #333;
-            border-radius: 8px;
-            border: 1px solid #ffdd00;
-        }
-
-        .contact-item h3 {
-            color: #ffdd00;
-        }
-
-        .contact-item p {
-            color: #fff;
-        }
-
-        .contact-icon {
-            font-size: 1.5rem;
-            color: #ffdd00;
-        }
-
-        /* Footer */
-        .footer {
-            background: #1a1a1a;
-            color: #fff;
-            padding: 3rem 2rem 1rem;
-            margin-top: 4rem;
-            border-top: 3px solid #ffdd00;
-        }
-
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-
-        .footer-section h3 {
-            margin-bottom: 1rem;
-            color: #ffdd00;
-        }
-
-        .footer-section p, .footer-section a {
-            color: #fff;
-            text-decoration: none;
-            line-height: 1.8;
-        }
-
-        .footer-section a:hover {
-            color: #ffdd00;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1rem;
-            margin-top: 1rem;
-        }
-
-        .social-links a {
-            display: inline-block;
-            padding: 0.5rem;
-            background: #ffdd00;
-            color: #1a1a1a;
-            border-radius: 5px;
-            text-decoration: none;
-            transition: background 0.3s;
-            font-weight: bold;
-        }
-
-        .social-links a:hover {
-            background: #fff;
-            color: #1a1a1a;
-        }
-
-        .footer-bottom {
-            text-align: center;
-            padding-top: 2rem;
-            border-top: 1px solid #ffdd00;
-            margin-top: 2rem;
-            color: #fff;
-        }
-
-        /* Forms */
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: bold;
-            color: #ffdd00;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 1rem;
-            border: 2px solid #ffdd00;
-            border-radius: 5px;
-            font-size: 1rem;
-            transition: all 0.3s;
-            background: #333;
-            color: #fff;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: #fff;
-            box-shadow: 0 0 5px rgba(255, 221, 0, 0.5);
-        }
-
-        .form-group textarea {
-            height: 120px;
-            resize: vertical;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .nav-menu {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                background: #1a1a1a;
-                flex-direction: column;
-                padding: 1rem;
-                gap: 1rem;
-                border-top: 2px solid #ffdd00;
-            }
-
-            .nav-menu.active {
-                display: flex;
-            }
-
-            .mobile-menu {
-                display: block;
-            }
-
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .hero p {
-                font-size: 1.1rem;
-            }
-
-            .main-content {
-                padding: 1rem;
-            }
-
-            .features-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .stats-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .contact-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Root Mobiles – Pre-owned Phones, Laptops & Gadgets | Gandhipuram, Coimbatore</title>
+<meta name="description" content="Root Mobiles, Gandhipuram, Coimbatore. Buy and sell pre-owned phones, laptops, gaming consoles and gadgets. Expert board-level repairs, exchange and EMI. Chat on WhatsApp.">
+<meta property="og:title" content="Root Mobiles – Coimbatore">
+<meta property="og:description" content="Buy, sell & exchange pre-owned phones, laptops, consoles & gadgets. Expert repairs.">
+<meta name="theme-color" content="#07070B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07070B; --text:#F4F4F6; --muted:#A3A3AF; --dim:#6E6E7A;
+  --y:#FFD400; --y2:#FF9F1C; --c:#38E8FF; --v:#8B5CFF; --wa:#25D366;
+  --glass:rgba(255,255,255,.06); --glass-2:rgba(255,255,255,.10);
+  --edge:rgba(255,255,255,.16); --edge-hi:rgba(255,255,255,.45);
+  --r:28px; --max:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Sora,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+section{padding:100px 0;position:relative}
+
+/* ===== Living background ===== */
+.aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;mix-blend-mode:screen;animation:float 22s ease-in-out infinite}
+.o1{width:46vw;height:46vw;background:radial-gradient(circle,var(--y),transparent 65%);top:-12vw;left:-8vw}
+.o2{width:40vw;height:40vw;background:radial-gradient(circle,var(--v),transparent 65%);top:20vh;right:-12vw;animation-delay:-6s;animation-duration:26s}
+.o3{width:34vw;height:34vw;background:radial-gradient(circle,var(--c),transparent 65%);bottom:-10vw;left:25vw;opacity:.35;animation-delay:-12s;animation-duration:30s}
+.o4{width:26vw;height:26vw;background:radial-gradient(circle,var(--y2),transparent 65%);top:60vh;left:-6vw;opacity:.4;animation-delay:-3s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(6vw,4vh) scale(1.08)}66%{transform:translate(-4vw,6vh) scale(.95)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.gridlines{position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+
+/* ===== Liquid glass ===== */
+.glass{
+  position:relative;isolation:isolate;
+  background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 45%,rgba(255,255,255,.07));
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  border:1px solid var(--edge);border-radius:var(--r);
+  box-shadow:inset 0 1px 0 var(--edge-hi),inset 0 -1px 0 rgba(255,255,255,.05),inset 1px 0 0 rgba(255,255,255,.08),0 20px 60px -20px rgba(0,0,0,.6);
+  overflow:hidden;
+}
+/* specular sheen */
+.glass::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 60% at 10% -10%,rgba(255,255,255,.28),transparent 45%),radial-gradient(80% 50% at 110% 120%,rgba(255,212,0,.10),transparent 60%)}
+/* cursor-follow light */
+.glass::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.16),transparent 60%)}
+.glass:hover::after{opacity:1}
+.lift{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.lift:hover{transform:translateY(-6px);border-color:rgba(255,212,0,.45)}
+
+/* ===== Type ===== */
+h1,h2,h3{line-height:1.05;letter-spacing:-.03em;font-weight:800}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding:8px 14px;border-radius:999px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--y);box-shadow:0 0 12px var(--y)}
+.grad{background:linear-gradient(100deg,#fff 10%,var(--y) 45%,var(--y2) 70%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.sec-head{max-width:680px;margin-bottom:48px}
+.sec-head h2{font-size:clamp(32px,4.6vw,54px);margin:18px 0 14px}
+.sec-head p{color:var(--muted);font-size:17px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 15px Sora;padding:15px 24px;border-radius:999px;cursor:pointer;border:1px solid var(--edge);transition:transform .25s,box-shadow .25s,background .25s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:19px;height:19px;flex:none}
+.btn-y{background:linear-gradient(180deg,#FFE45C,var(--y) 50%,#F2B800);color:#111;border-color:rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 10px 40px -8px rgba(255,212,0,.7)}
+.btn-y:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 14px 50px -6px rgba(255,212,0,.9)}
+.btn-g{background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-g:hover{background:rgba(255,255,255,.14)}
+.btn-wa{background:linear-gradient(180deg,#4BE884,var(--wa));color:#04210F;border-color:rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 36px -8px rgba(37,211,102,.7)}
+
+/* ===== Nav ===== */
+header{position:fixed;top:14px;left:0;right:0;z-index:50;padding:0 14px}
+nav.glass{max-width:var(--max);margin:0 auto;border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 22px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.logo-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#FFE45C,var(--y2));display:grid;place-items:center;color:#111;font-weight:800;font-size:15px;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 0 20px rgba(255,212,0,.5)}
+.menu{display:flex;gap:4px;list-style:none;font-size:14px;font-weight:500}
+.menu a{padding:9px 15px;border-radius:999px;color:var(--muted);transition:.2s}
+.menu a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav-r{display:flex;gap:8px;align-items:center}
+.nav-r .btn{padding:11px 18px;font-size:14px}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--edge);background:rgba(255,255,255,.06);color:#fff;font-size:18px;cursor:pointer}
+@media(max-width:960px){
+  .menu{position:absolute;top:calc(100% + 10px);left:0;right:0;flex-direction:column;padding:10px;border-radius:24px;display:none;
+    background:rgba(20,20,28,.75);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--edge)}
+  .menu.open{display:flex}
+  .menu a{display:block;padding:14px 16px;font-size:16px}
+  .burger{display:block}
+  .nav-r .hide-m{display:none}
+}
+
+/* ===== Hero ===== */
+.hero{min-height:100vh;display:flex;align-items:center;padding:140px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(44px,7.4vw,94px);margin:22px 0 22px}
+.hero .lead{font-size:clamp(16px,1.6vw,19px);color:var(--muted);max-width:540px;margin-bottom:34px;font-weight:300}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:12px;margin-top:40px;flex-wrap:wrap}
+.stat{padding:14px 20px;border-radius:20px}
+.stat b{display:block;font-size:24px;font-weight:800}
+.stat span{font-size:12px;color:var(--muted)}
+
+/* glass phone */
+.stage{position:relative;height:560px;display:grid;place-items:center;perspective:1200px}
+.phone{width:270px;height:540px;border-radius:48px;padding:12px;transform:rotateY(-14deg) rotateX(6deg);transition:transform .2s ease-out;animation:bob 7s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -14px}}
+.screen{height:100%;border-radius:38px;background:linear-gradient(160deg,rgba(255,212,0,.9),rgba(255,159,28,.75) 40%,rgba(139,92,255,.75) 75%,rgba(56,232,255,.7));position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.screen::before{content:"";position:absolute;top:12px;left:50%;translate:-50% 0;width:90px;height:26px;border-radius:20px;background:#000}
+.screen::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 45%,transparent 55%);animation:glint 5s ease-in-out infinite}
+@keyframes glint{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.screen .brand{position:absolute;bottom:34px;left:24px;right:24px;color:#111}
+.screen .brand b{font-size:30px;display:block;letter-spacing:-.03em;line-height:1}
+.screen .brand small{font-size:12px;font-weight:600;opacity:.75}
+.chip{position:absolute;padding:12px 16px;border-radius:18px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:10px;animation:bob 6s ease-in-out infinite}
+.chip .ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:17px;background:rgba(255,255,255,.12)}
+.chip small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+.c1{top:60px;left:-10px;animation-delay:-1s}
+.c2{top:230px;right:-20px;animation-delay:-3s}
+.c3{bottom:60px;left:10px;animation-delay:-5s}
+@media(max-width:960px){
+  .hero{min-height:auto;padding:130px 0 40px}
+  .hero .wrap{grid-template-columns:1fr}
+  .stage{height:480px}.phone{width:230px;height:460px}
+  .c1{left:0}.c2{right:0}
+}
+
+/* ===== Marquee ===== */
+.marquee{overflow:hidden;padding:22px 0;border-block:1px solid var(--edge);background:rgba(255,255,255,.03);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.track{display:inline-flex;gap:48px;white-space:nowrap;animation:scroll 32s linear infinite;font-size:clamp(22px,3vw,34px);font-weight:800;letter-spacing:-.02em}
+.track span:nth-child(even){color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.5)}
+.track em{font-style:normal;color:var(--y)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ===== Bento categories ===== */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:16px}
+.tile{padding:28px;display:flex;flex-direction:column;justify-content:space-between}
+.tile.big{grid-column:span 2;grid-row:span 2}
+.tile.wide{grid-column:span 2}
+.tile .ic{font-size:34px;width:62px;height:62px;border-radius:20px;display:grid;place-items:center;background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.tile.big .ic{width:84px;height:84px;font-size:46px}
+.tile h3{font-size:22px;margin:16px 0 6px}
+.tile.big h3{font-size:clamp(28px,3.4vw,42px)}
+.tile p{color:var(--muted);font-size:14px}
+.tile .go{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--y);margin-top:12px}
+.tile .go::after{content:"→";transition:transform .25s}
+.tile:hover .go::after{transform:translateX(5px)}
+.tile.big{background:linear-gradient(140deg,rgba(255,212,0,.22),rgba(255,255,255,.03) 50%,rgba(139,92,255,.18))}
+@media(max-width:960px){.bento{grid-template-columns:1fr 1fr;grid-auto-rows:auto}.tile{min-height:200px}.tile.big{grid-row:span 1}}
+@media(max-width:560px){.bento{grid-template-columns:1fr}.tile.big,.tile.wide{grid-column:span 1}}
+
+/* ===== Products ===== */
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.prod{display:flex;flex-direction:column}
+.prod .img{aspect-ratio:1/1;margin:10px 10px 0;border-radius:20px;background:linear-gradient(150deg,#FFE45C,var(--y2));display:grid;place-items:center;font-size:64px;overflow:hidden}
+.prod .img img{width:100%;height:100%;object-fit:cover}
+.prod .body{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prod .tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.prod h3{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.prod .note{font-size:13px;color:var(--muted)}
+.prod .price{font-size:24px;font-weight:800;margin:4px 0 10px}
+.prod .btn{margin-top:auto;padding:12px}
+
+/* ===== Sell ===== */
+.sell{padding:56px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;background:linear-gradient(135deg,rgba(56,232,255,.12),rgba(255,255,255,.03) 50%,rgba(255,212,0,.14))}
+.sell h2{font-size:clamp(30px,4.2vw,50px);margin:18px 0 14px}
+.sell p{color:var(--muted);margin-bottom:28px}
+.steps{display:grid;gap:12px}
+.step{display:flex;gap:16px;align-items:center;padding:18px 20px;border-radius:20px}
+.step .n{width:44px;height:44px;border-radius:14px;flex:none;display:grid;place-items:center;font-weight:800;color:#111;background:linear-gradient(145deg,#FFE45C,var(--y2));box-shadow:0 0 24px rgba(255,212,0,.45)}
+.step b{display:block}
+.step span{font-size:13px;color:var(--muted)}
+@media(max-width:960px){.sell{grid-template-columns:1fr;padding:32px 22px}}
+
+/* ===== Repairs ===== */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.svc .glass{padding:26px}
+.svc h3{font-size:19px;margin:14px 0 6px}
+.svc p{font-size:14px;color:var(--muted)}
+.svc .ic{font-size:28px}
+@media(max-width:960px){.svc{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.svc{grid-template-columns:1fr}}
+
+/* ===== Visit ===== */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.info{padding:34px;display:grid;gap:22px;align-content:start}
+.info .row{display:flex;gap:16px}
+.info .row .ic{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.08);font-size:20px}
+.info h4{font-size:13px;color:var(--muted);font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.info p{font-size:15px}
+.info .hint{font-size:13px;color:var(--dim);margin-top:4px}
+.map{padding:8px;min-height:420px}
+.map iframe{width:100%;height:100%;min-height:404px;border:0;border-radius:22px;filter:invert(.92) hue-rotate(180deg) saturate(.6) contrast(.9)}
+@media(max-width:960px){.visit{grid-template-columns:1fr}}
+
+/* ===== Form ===== */
+.form{max-width:820px;margin:0 auto;padding:44px}
+.form h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:8px}
+.form>p{color:var(--muted);margin-bottom:26px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fields label{display:grid;gap:8px;font-size:13px;color:var(--muted)}
+.fields .full{grid-column:1/-1}
+.fields input,.fields select,.fields textarea{font:15px Sora;color:#fff;padding:14px 16px;border-radius:16px;border:1px solid var(--edge);background:rgba(0,0,0,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);outline:none;transition:border .2s,box-shadow .2s}
+.fields select option{background:#15151d}
+.fields input:focus,.fields select:focus,.fields textarea:focus{border-color:var(--y);box-shadow:0 0 0 4px rgba(255,212,0,.15)}
+.form .btn{margin-top:22px}
+@media(max-width:560px){.fields{grid-template-columns:1fr}.form{padding:26px}}
+
+/* ===== Policies ===== */
+.pol details{padding:20px 26px;margin-bottom:12px;border-radius:22px}
+.pol summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.pol summary::after{content:"+";color:var(--y);font-size:20px;transition:transform .25s}
+.pol details[open] summary::after{transform:rotate(45deg)}
+.pol .txt{margin-top:14px;font-size:14px;color:var(--muted)}
+.pol .txt h4{color:var(--text);margin:14px 0 4px;font-size:14px}
+.pol .txt ul{padding-left:18px}
+
+/* ===== Footer ===== */
+footer{padding:0 0 30px}
+.foot{padding:44px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px;font-size:14px}
+.foot h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;font-weight:500}
+.foot ul{list-style:none;display:grid;gap:9px}
+.foot a{color:#d6d6de}.foot a:hover{color:var(--y)}
+.foot .about{color:var(--muted);margin-top:14px;max-width:300px}
+.copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--dim);padding:22px 8px 0}
+@media(max-width:960px){.foot{grid-template-columns:1fr 1fr;padding:30px}}
+@media(max-width:560px){.foot{grid-template-columns:1fr}}
+
+/* ===== Floating WhatsApp ===== */
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(180deg,#4BE884,var(--wa));box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 12px 40px -6px rgba(37,211,102,.8)}
+.fab::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(37,211,102,.5);animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{from{transform:scale(.9);opacity:1}to{transform:scale(1.35);opacity:0}}
+.fab svg{width:30px;height:30px;fill:#fff}
+
+/* ===== Reveal ===== */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* Fallback when blur isn't supported */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(30,30,40,.9)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-    <!-- Header -->
-    <header class="header">
-        <div class="nav-container">
-            <div class="logo">Root Mobiles</div>
-            <nav>
-                <ul class="nav-menu" id="navMenu">
-                    <li><a href="#" onclick="showPage('home')">Home</a></li>
-                    <li><a href="#" onclick="showPage('about')">About Us</a></li>
-                    <li><a href="#" onclick="showPage('contact')">Contact</a></li>
-                    <li><a href="#" onclick="showPage('terms')">Terms & Conditions</a></li>
-                    <li><a href="#" onclick="showPage('privacy')">Privacy Policy</a></li>
-                </ul>
-                <button class="mobile-menu" onclick="toggleMobileMenu()">☰</button>
-            </nav>
+
+<!-- ================== EDIT YOUR DETAILS HERE ================== -->
+<script>
+  const WA_NUMBER = "916262090959";   // WhatsApp (country code, no +)
+  // In-stock products. Leave [] to hide the section. Later this will be filled from the CRM automatically.
+  const PRODUCTS = [
+    // { name:"iPhone 13 · 128GB", category:"Phone", price:"₹38,999", note:"Battery 89% · Store warranty", img:"images/iphone13.jpg" },
+  ];
+</script>
+
+<div class="aurora" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div></div>
+<div class="gridlines" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header>
+  <nav class="glass">
+    <a href="#top" class="logo"><span class="logo-mark">R</span>Root Mobiles</a>
+    <ul class="menu" id="menu">
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#sell">Sell / Exchange</a></li>
+      <li><a href="#repairs">Repairs</a></li>
+      <li><a href="#visit">Visit</a></li>
+      <li><a href="/ebook">eBooks</a></li>
+    </ul>
+    <div class="nav-r">
+      <a class="btn btn-g hide-m" href="tel:+918870498704">Call</a>
+      <a class="btn btn-y wa" data-msg="Hi Root Mobiles, I have an enquiry." href="#">WhatsApp</a>
+      <button class="burger" aria-label="Open menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow glass"><i></i>Gandhipuram · Coimbatore</span>
+      <h1>The future of<br><span class="grad">pre-owned tech.</span></h1>
+      <p class="lead">Checked, trusted, ready to go. We buy and sell mobile phones, laptops, gaming consoles and gadgets, with board-level repairs under one roof.</p>
+      <div class="ctas">
+        <a class="btn btn-wa wa" data-msg="Hi Root Mobiles, what's in stock today?" href="#">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+          See today's stock
+        </a>
+        <a class="btn btn-g" href="#sell">Sell your device</a>
+      </div>
+      <div class="stats">
+        <div class="stat glass"><b>5000+</b><span>Happy customers</span></div>
+        <div class="stat glass"><b>4.8★</b><span>Google rating</span></div>
+        <div class="stat glass"><b>EMI</b><span>Bajaj Finserv</span></div>
+      </div>
+    </div>
+
+    <div class="stage rv" id="stage">
+      <div class="phone glass" id="phone">
+        <div class="screen"><div class="brand"><b>Root<br>Mobiles</b><small>Buy · Sell · Exchange · Repair</small></div></div>
+      </div>
+      <div class="chip glass c1"><span class="ic">✅</span><div>Every device checked<small>Before it reaches you</small></div></div>
+      <div class="chip glass c2"><span class="ic">🔁</span><div>Exchange your old phone<small>Instant price on WhatsApp</small></div></div>
+      <div class="chip glass c3"><span class="ic">🔧</span><div>Board-level repairs<small>Certified technicians</small></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>BUY</span><em>✦</em><span>SELL</span><em>✦</em><span>EXCHANGE</span><em>✦</em><span>REPAIR</span><em>✦</em><span>EMI</span><em>✦</em>
+    <span>BUY</span><em>✦</em><span>SELL</span><em>✦</em><span>EXCHANGE</span><em>✦</em><span>REPAIR</span><em>✦</em><span>EMI</span><em>✦</em>
+  </div>
+</div>
+
+<!-- SHOP -->
+<section id="shop">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow glass"><i></i>Shop</span>
+      <h2>Pick a category.<br><span class="grad">We'll send you the stock.</span></h2>
+      <p>Stock changes every day. Tap a category and we'll reply on WhatsApp with photos, prices and condition.</p>
+    </div>
+    <div class="bento">
+      <a class="tile big glass lift rv wa" data-msg="Hi, please share pre-owned phones in stock with prices." href="#">
+        <div><div class="ic">📱</div><h3>Pre-owned<br>Phones</h3><p>iPhone, Samsung, OnePlus, Pixel and more. Every phone checked before sale.</p></div>
+        <span class="go">Ask on WhatsApp</span>
+      </a>
+      <a class="tile glass lift rv wa" data-msg="Hi, please share laptops in stock with prices." href="#">
+        <div class="ic">💻</div><div><h3>Laptops</h3><p>Work, study, gaming.</p><span class="go">See stock</span></div>
+      </a>
+      <a class="tile glass lift rv wa" data-msg="Hi, please share gaming consoles in stock with prices." href="#">
+        <div class="ic">🎮</div><div><h3>Consoles</h3><p>PlayStation, Xbox, Nintendo.</p><span class="go">See stock</span></div>
+      </a>
+      <a class="tile glass lift rv wa" data-msg="Hi, please share gadgets in stock with prices." href="#">
+        <div class="ic">⌚</div><div><h3>Gadgets</h3><p>Watches, tablets, earbuds.</p><span class="go">See stock</span></div>
+      </a>
+      <a class="tile glass lift rv wa" data-msg="Hi, please share men's gadgets in stock with prices." href="#">
+        <div class="ic">🪒</div><div><h3>Men's Gadgets</h3><p>Grooming and personal tech.</p><span class="go">See stock</span></div>
+      </a>
+      <a class="tile wide glass lift rv wa" data-msg="Hi, I'm looking for a mobile accessory." href="#">
+        <div class="ic">🎧</div><div><h3>Accessories</h3><p>Chargers, cables, cases, screen guards, headphones and more.</p><span class="go">Ask on WhatsApp</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- IN STOCK -->
+<section id="stock" hidden style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="eyebrow glass"><i></i>In stock now</span><h2>Fresh arrivals</h2></div>
+    <div class="prods" id="grid"></div>
+  </div>
+</section>
+
+<!-- SELL -->
+<section id="sell">
+  <div class="wrap">
+    <div class="sell glass rv">
+      <div>
+        <span class="eyebrow glass"><i></i>Sell or exchange</span>
+        <h2>Old phone?<br><span class="grad">Instant upgrade.</span></h2>
+        <p>We buy phones, laptops, consoles and gadgets. Send details on WhatsApp, get a price, and walk out with cash or something newer.</p>
+        <a class="btn btn-y wa" data-msg="Hi, I want to sell / exchange my device.&#10;Model: &#10;Storage: &#10;Condition: " href="#">Get my price</a>
+      </div>
+      <div class="steps">
+        <div class="step glass"><span class="n">1</span><div><b>Send details</b><span>Model, storage, condition and a couple of photos</span></div></div>
+        <div class="step glass"><span class="n">2</span><div><b>Get a price</b><span>We reply with an offer</span></div></div>
+        <div class="step glass"><span class="n">3</span><div><b>Walk in</b><span>Quick check, then cash or exchange</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REPAIRS -->
+<section id="repairs" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow glass"><i></i>Repairs</span>
+      <h2>Expert repairs,<br><span class="grad">down to the board.</span></h2>
+      <p>Certified technicians. You get the estimate before we start.</p>
+    </div>
+    <div class="svc">
+      <div class="glass lift rv"><div class="ic">🖥️</div><h3>Display</h3><p>Cracked glass, dead touch, lines, OLED replacement.</p></div>
+      <div class="glass lift rv"><div class="ic">🔋</div><h3>Battery & Charging</h3><p>Fast drain, swelling, charging port and IC faults.</p></div>
+      <div class="glass lift rv"><div class="ic">🧠</div><h3>Motherboard</h3><p>Board-level micro-soldering for no-power and dead phones.</p></div>
+      <div class="glass lift rv"><div class="ic">💧</div><h3>Water Damage</h3><p>Cleaning, corrosion treatment and recovery.</p></div>
+      <div class="glass lift rv"><div class="ic">📷</div><h3>Camera & Audio</h3><p>Cameras, speakers, mics, Face ID and sensors.</p></div>
+      <a class="glass lift rv wa" data-msg="Hi, I need a repair.&#10;Phone model: &#10;Problem: " href="#" style="display:flex;flex-direction:column;justify-content:center;background:linear-gradient(140deg,rgba(255,212,0,.25),rgba(255,255,255,.04))">
+        <h3 style="margin-top:0">Get an estimate</h3><p>Tell us the model and problem on WhatsApp.</p><span style="color:var(--y);font-weight:600;margin-top:10px">Start chat →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="eyebrow glass"><i></i>Visit us</span><h2>Come see it<br><span class="grad">in person.</span></h2></div>
+    <div class="visit">
+      <div class="info glass rv">
+        <div class="row"><span class="ic">📍</span><div><h4>Showroom</h4><p>338, 1st Floor, GP Tower, Crosscut Road, 7th Street, Gandhipuram, Coimbatore – 641012</p><p class="hint">Take the cut next to Pothys on Cross Cut Road. Opposite Talent Designers, EB transformer next to the building.</p></div></div>
+        <div class="row"><span class="ic">🕙</span><div><h4>Open every day</h4><p>10:00 AM – 9:00 PM</p></div></div>
+        <div class="row"><span class="ic">📞</span><div><h4>Call</h4><p><a href="tel:+918870498704">88704 98704</a> · <a href="tel:+917668662453">76686 62453</a> · <a href="tel:+916262090959">62620 90959</a></p></div></div>
+        <div class="row"><span class="ic">✉️</span><div><h4>Email</h4><p><a href="mailto:rootmobilescoimbatore@gmail.com">rootmobilescoimbatore@gmail.com</a></p></div></div>
+        <div class="row"><span class="ic">📷</span><div><h4>Instagram</h4><p><a href="https://instagram.com/rootmobiles" target="_blank" rel="noopener">@RootMobiles</a></p></div></div>
+      </div>
+      <div class="map glass rv">
+        <iframe loading="lazy" title="Root Mobiles on the map" src="https://www.google.com/maps/dir//Root+Mobiles,+Root+mobiles.338,GP+tower,crosscut+road,+7th+St,+opposite+to+Talent+designers,+Gandhipuram,+Coimbatore,+Tamil+Nadu+641012/@11.0186045,76.9633809,18z/data=!4m11!1m2!29m1!1b1!4m7!1m0!1m5!1m1!1s0x3ba85b67174d0dfb:0x1e1e32e1106aaef6!2m2!1d76.9662227!2d11.0184887?entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENQUIRY -->
+<section id="enquiry" style="padding-top:20px">
+  <div class="wrap">
+    <form class="form glass rv" id="enq">
+      <h2>Send us a <span class="grad">message</span></h2>
+      <p>Opens WhatsApp with your message ready to send.</p>
+      <div class="fields">
+        <label>Name<input name="name" required></label>
+        <label>Phone<input name="phone" type="tel"></label>
+        <label class="full">I want to
+          <select name="type"><option>Buy a device</option><option>Sell / exchange a device</option><option>Get a repair</option><option>Buy accessories</option><option>Something else</option></select>
+        </label>
+        <label class="full">Message<textarea name="msg" rows="4" placeholder="Model, budget, problem…"></textarea></label>
+      </div>
+      <button class="btn btn-y" type="submit">Send on WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<!-- POLICIES -->
+<section class="pol" style="padding-top:0">
+  <div class="wrap" style="max-width:880px">
+    <details id="terms" class="glass">
+      <summary>Terms & Conditions</summary>
+      <div class="txt">
+        <p>By purchasing from or using services at Root Mobiles, you agree to these terms.</p>
+        <h4>Product sales</h4><ul><li>New devices carry manufacturer warranty where applicable.</li><li>Pre-owned devices carry store warranty as specified at the time of sale.</li><li>Prices may change without notice; stock is subject to availability.</li></ul>
+        <h4>Repairs</h4><ul><li>An estimate is given before work begins.</li><li>Please back up your data; we are not responsible for data loss during repair.</li><li>Repair warranty covers only the specific service performed.</li></ul>
+        <h4>Returns & exchanges</h4><ul><li>Returns within 7 days with the original bill, device in original condition with all accessories.</li><li>Pre-owned devices may have a different return policy, explained at sale.</li><li>Refunds are processed within 7–10 business days.</li></ul>
+        <h4>Liability & law</h4><p>Root Mobiles is not liable for indirect or consequential damages. These terms are governed by the laws of Tamil Nadu, India.</p>
+      </div>
+    </details>
+    <details id="privacy" class="glass">
+      <summary>Privacy Policy</summary>
+      <div class="txt">
+        <p>We collect the details you give us when you buy, sell, request a repair or contact us, such as your name, phone number and device details.</p>
+        <h4>How we use it</h4><ul><li>To process sales, purchases and repairs.</li><li>To contact you about your order or device.</li><li>To send offers, only with your consent.</li></ul>
+        <h4>Sharing</h4><p>We never sell or rent your personal information. We share it only with service providers who help us operate (such as EMI partners), or when required by law.</p>
+        <h4>Your rights</h4><p>Ask us to access, correct or delete your information, or stop marketing messages, at rootmobilescoimbatore@gmail.com.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot glass">
+      <div><a href="#top" class="logo"><span class="logo-mark">R</span>Root Mobiles</a><p class="about">Buy, sell, exchange and repair phones, laptops, consoles and gadgets in Gandhipuram, Coimbatore.</p></div>
+      <div><h4>Explore</h4><ul><li><a href="#shop">Shop</a></li><li><a href="#sell">Sell / Exchange</a></li><li><a href="#repairs">Repairs</a></li><li><a href="/ebook">eBooks</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#visit">Visit us</a></li><li><a href="#enquiry">Contact</a></li><li><a href="#terms" onclick="document.getElementById('terms').open=true">Terms</a></li><li><a href="#privacy" onclick="document.getElementById('privacy').open=true">Privacy</a></li></ul></div>
+      <div><h4>Reach us</h4><ul><li><a href="tel:+918870498704">88704 98704</a></li><li><a class="wa" data-msg="Hi Root Mobiles!" href="#">WhatsApp 62620 90959</a></li><li><a href="https://instagram.com/rootmobiles" target="_blank" rel="noopener">Instagram</a></li><li style="color:var(--muted)">10 AM – 9 PM daily</li></ul></div>
+    </div>
+    <div class="copy"><span>© <span id="yr"></span> Root Mobiles. All rights reserved.</span><span>Gandhipuram, Coimbatore – 641012</span></div>
+  </div>
+</footer>
+
+<a class="fab wa" data-msg="Hi Root Mobiles!" href="#" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+</a>
+
+<script>
+  const waLink = m => "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(m);
+  document.querySelectorAll(".wa").forEach(a => { a.href = waLink(a.dataset.msg || "Hi Root Mobiles!"); a.target = "_blank"; a.rel = "noopener"; });
+
+  // Products
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  if (PRODUCTS.length) {
+    document.getElementById("grid").innerHTML = PRODUCTS.map(p => `
+      <div class="prod glass lift">
+        <div class="img">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">` : "📱"}</div>
+        <div class="body">
+          <span class="tag">${esc(p.category)}</span><h3>${esc(p.name)}</h3>
+          ${p.note ? `<span class="note">${esc(p.note)}</span>` : ""}
+          <span class="price">${esc(p.price)}</span>
+          <a class="btn btn-wa" target="_blank" rel="noopener" href="${waLink("Hi, I want to buy: " + p.name + " (" + p.price + ")")}">Buy on WhatsApp</a>
         </div>
-    </header>
+      </div>`).join("");
+    document.getElementById("stock").hidden = false;
+  }
 
-    <!-- Main Content -->
-    <main class="main-content">
-        <!-- Home Page -->
-        <div id="home" class="page active">
-            <section class="hero">
-                <h1>Root Mobiles</h1>
-                <p>Your Trusted Mobile Store in Coimbatore</p>
-                <a href="#" class="cta-button" onclick="showPage('contact')">Visit Our Store</a>
-            </section>
+  // Cursor light on glass
+  document.addEventListener("pointermove", e => {
+    const el = e.target.closest(".glass"); if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    el.style.setProperty("--my", (e.clientY - r.top) + "px");
+  });
 
-            <section class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">📱</div>
-                    <h3>New & Pre-owned Mobiles</h3>
-                    <p>High-quality smartphones from top brands like Apple, Samsung, OnePlus, and more. All devices thoroughly tested and certified.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🔧</div>
-                    <h3>Fast Mobile Repairs</h3>
-                    <p>Expert repair services for display, charging ports, motherboard issues, and more. Quick turnaround with genuine parts.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🎧</div>
-                    <h3>Genuine Accessories</h3>
-                    <p>Complete range of authentic mobile accessories including cases, chargers, headphones, and screen protectors.</p>
-                </div>
-            </section>
+  // 3D tilt on hero phone
+  const stage = document.getElementById("stage"), phone = document.getElementById("phone");
+  if (matchMedia("(pointer:fine)").matches) {
+    stage.addEventListener("pointermove", e => {
+      const r = stage.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      phone.style.transform = `rotateY(${x * 30 - 8}deg) rotateX(${-y * 20 + 4}deg)`;
+    });
+    stage.addEventListener("pointerleave", () => phone.style.transform = "");
+  }
 
-            <section class="stats-section">
-                <h2 style="text-align: center; margin-bottom: 2rem; color: #ffdd00;">Why Choose Root Mobiles?</h2>
-                <div class="stats-grid">
-                    <div class="stat-item">
-                        <span class="stat-number">5000+</span>
-                        <span class="stat-label">Happy Customers</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">4.8⭐</span>
-                        <span class="stat-label">Google Ratings</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">✅</span>
-                        <span class="stat-label">EMI via Bajaj Finserv</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">🏆</span>
-                        <span class="stat-label">Certified Repair Experts</span>
-                    </div>
-                </div>
-            </section>
+  // Scroll reveal
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: .12 });
+  document.querySelectorAll(".rv").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + "ms"; io.observe(el); });
 
-            <section class="photo-gallery">
-                <h2 style="text-align: center; margin-bottom: 2rem; color: #ffdd00;">Our Store & Team</h2>
-                <div class="photo-grid">
-                    <div class="photo-placeholder">Store Front Photo</div>
-                    <div class="photo-placeholder">Interior Store Photo</div>
-                    <div class="photo-placeholder">Team Photo</div>
-                    <div class="photo-placeholder">Customer Service Photo</div>
-                    <div class="photo-placeholder">Mobile Display Photo</div>
-                    <div class="photo-placeholder">Repair Service Photo</div>
-                </div>
-            </section>
-        </div>
+  // Form -> WhatsApp
+  document.getElementById("enq").addEventListener("submit", e => {
+    e.preventDefault(); const f = new FormData(e.target);
+    window.open(waLink(`Hi Root Mobiles,\nName: ${f.get("name")}\nPhone: ${f.get("phone")}\nI want to: ${f.get("type")}\n${f.get("msg")}`), "_blank");
+  });
 
-        <!-- About Us Page -->
-        <div id="about" class="page">
-            <section class="hero">
-                <h1>About Root Mobiles</h1>
-                <p>Your trusted partner in mobile technology since day one</p>
-            </section>
-
-            <section class="contact-info">
-                <h2 style="margin-bottom: 2rem; color: #ffdd00;">Our Story</h2>
-                <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">
-                    We offer high-quality new & pre-owned mobiles (Apple, Samsung, OnePlus, etc.), fast mobile repairs (display, charging, motherboard), and genuine accessories. Trusted by 5,000+ happy customers.
-                </p>
-                
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <div class="feature-icon">✅</div>
-                        <h3>4.8⭐ Google Ratings</h3>
-                        <p>Consistently rated as one of the best mobile stores in Coimbatore by our satisfied customers.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">💳</div>
-                        <h3>EMI via Bajaj Finserv</h3>
-                        <p>Flexible payment options to make your dream smartphone affordable with easy EMI plans.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">🔧</div>
-                        <h3>Certified Mobile Repair Experts</h3>
-                        <p>Our skilled technicians are certified and experienced in handling all types of mobile repairs.</p>
-                    </div>
-                </div>
-            </section>
-
-            <section class="photo-gallery">
-                <h2 style="text-align: center; margin-bottom: 2rem; color: #ffdd00;">Meet Our Team</h2>
-                <div class="photo-grid">
-                    <div class="photo-placeholder">Team Member 1</div>
-                    <div class="photo-placeholder">Team Member 2</div>
-                    <div class="photo-placeholder">Team Member 3</div>
-                    <div class="photo-placeholder">Team Working</div>
-                </div>
-            </section>
-        </div>
-
-        <!-- Contact Page -->
-        <div id="contact" class="page">
-            <section class="hero">
-                <h1>Contact Us</h1>
-                <p>Get in touch with Root Mobiles - We're here to help!</p>
-            </section>
-
-            <section class="contact-info">
-                <h2 style="margin-bottom: 2rem; color: #ffdd00;">Visit Our Store</h2>
-                <div class="contact-grid">
-                    <div class="contact-item">
-                        <div class="contact-icon">📍</div>
-                        <div>
-                            <h3>Address</h3>
-                            <p>No.338 Gandhipuram 7th Street<br>TAMILNADU COIMBATORE, Pin 641012</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">📞</div>
-                        <div>
-                            <h3>Phone</h3>
-                            <p>7092877739</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">✉️</div>
-                        <div>
-                            <h3>Email</h3>
-                            <p>rootmobilescoimbatore@gmail.com</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">🌐</div>
-                        <div>
-                            <h3>Social Media</h3>
-                            <div class="social-links">
-                                <a href="#">Instagram</a>
-                                <a href="#">Facebook</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="contact-info">
-                <h2 style="margin-bottom: 2rem; color: #ffdd00;">Send us a Message</h2>
-                <form>
-                    <div class="form-group">
-                        <label for="name">Name</label>
-                        <input type="text" id="name" name="name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="email" id="email" name="email" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="phone">Phone</label>
-                        <input type="tel" id="phone" name="phone" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" required></textarea>
-                    </div>
-                    <button type="submit" class="cta-button">Send Message</button>
-                </form>
-            </section>
-
-            <section class="contact-info">
-                <h2 style="margin-bottom: 2rem; color: #ffdd00;">Business Information</h2>
-                <p><strong>Operating Hours:</strong> Mon-Sat 10:00 AM - 9:00 PM, Sun 11:00 AM - 8:00 PM</p>
-            </section>
-        </div>
-
-        <!-- Terms & Conditions Page -->
-        <div id="terms" class="page">
-            <section class="hero">
-                <h1>Terms & Conditions</h1>
-                <p>Please read these terms carefully before using our services</p>
-            </section>
-
-            <section class="contact-info">
-                <h2>1. General Terms</h2>
-                <p>By purchasing from or using services at Root Mobiles, you agree to be bound by these terms and conditions.</p>
-
-                <h2>2. Product Sales</h2>
-                <p>• All mobile phones are sold with manufacturer warranty where applicable<br>
-                • Pre-owned devices come with store warranty as specified<br>
-                • Prices are subject to change without notice<br>
-                • Stock availability is subject to confirmation</p>
-
-                <h2>3. Repair Services</h2>
-                <p>• Repair estimates are provided before work begins<br>
-                • We are not responsible for data loss during repairs<br>
-                • Warranty on repairs is limited to the specific service performed<br>
-                • Customer must backup data before repair service</p>
-
-                <h2>4. Returns & Exchanges</h2>
-                <p>• Returns accepted within 7 days of purchase with original receipt<br>
-                • Device must be in original condition with all accessories<br>
-                • Pre-owned devices are subject to different return policies<br>
-                • Refunds processed within 7-10 business days</p>
-
-                <h2>5. Liability</h2>
-                <p>Root Mobiles is not liable for any indirect, special, or consequential damages arising from the use of our products or services.</p>
-
-                <h2>6. Privacy</h2>
-                <p>We respect your privacy and handle your personal information according to our Privacy Policy.</p>
-
-                <h2>7. Governing Law</h2>
-                <p>These terms are governed by the laws of Tamil Nadu, India.</p>
-            </section>
-        </div>
-
-        <!-- Privacy Policy Page -->
-        <div id="privacy" class="page">
-            <section class="hero">
-                <h1>Privacy Policy</h1>
-                <p>Your privacy is important to us</p>
-            </section>
-
-            <section class="contact-info">
-                <h2>Information We Collect</h2>
-                <p>We collect information you provide directly to us, such as when you:</p>
-                <ul style="margin-left: 2rem; margin-bottom: 2rem;">
-                    <li>Purchase products or services</li>
-                    <li>Contact us for support</li>
-                    <li>Sign up for our newsletter</li>
-                    <li>Provide feedback or reviews</li>
-                </ul>
-
-                <h2>How We Use Your Information</h2>
-                <p>We use the information we collect to:</p>
-                <ul style="margin-left: 2rem; margin-bottom: 2rem;">
-                    <li>Process transactions and provide services</li>
-                    <li>Communicate with you about your orders</li>
-                    <li>Improve our products and services</li>
-                    <li>Send promotional materials (with your consent)</li>
-                </ul>
-
-                <h2>Information Sharing</h2>
-                <p>We do not sell, trade, or rent your personal information to third parties. We may share information in the following circumstances:</p>
-                <ul style="margin-left: 2rem; margin-bottom: 2rem;">
-                    <li>With service providers who assist in our operations</li>
-                    <li>When required by law or legal process</li>
-                    <li>To protect our rights and safety</li>
-                </ul>
-
-                <h2>Data Security</h2>
-                <p>We implement appropriate security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction.</p>
-
-                <h2>Your Rights</h2>
-                <p>You have the right to:</p>
-                <ul style="margin-left: 2rem; margin-bottom: 2rem;">
-                    <li>Access your personal information</li>
-                    <li>Correct inaccurate information</li>
-                    <li>Request deletion of your information</li>
-                    <li>Opt-out of marketing communications</li>
-                </ul>
-
-                <h2>Contact Us</h2>
-                <p>If you have questions about this Privacy Policy, please contact us at:</p>
-                <p>Email: rootmobilescoimbatore@gmail.com<br>
-                Phone: 7092877739</p>
-            </section>
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-section">
-                <h3>Root Mobiles</h3>
-                <p>Your Trusted Mobile Store in Coimbatore</p>
-                <p>Quality products, expert repairs, and exceptional service since day one.</p>
-                <div class="social-links">
-                    <a href="#">📘 Facebook</a>
-                    <a href="#">📷 Instagram</a>
-                </div>
-            </div>
-            <div class="footer-section">
-                <h3>Quick Links</h3>
-                <p><a href="#" onclick="showPage('home')">Home</a></p>
-                <p><a href="#" onclick="showPage('about')">About Us</a></p>
-                <p><a href="#" onclick="showPage('contact')">Contact</a></p>
-                <p><a href="#" onclick="showPage('terms')">Terms & Conditions</a></p>
-                <p><a href="#" onclick="showPage('privacy')">Privacy Policy</a></p>
-            </div>
-            <div class="footer-section">
-                <h3>Contact Info</h3>
-                <p>📍 No.338 Gandhipuram 7th Street<br>TAMILNADU COIMBATORE, Pin 641012</p>
-                <p>📞 7092877739</p>
-                <p>✉️ rootmobilescoimbatore@gmail.com</p>
-            </div>
-            <div class="footer-section">
-                <h3>Services</h3>
-                <p>New & Pre-owned Mobiles</p>
-                <p>Mobile Repairs</p>
-                <p>Genuine Accessories</p>
-                <p>EMI Options Available</p>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>Copyright © 2025 ROOT MOBILES. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <script>
-        function showPage(pageId) {
-            // Hide all pages
-            const pages = document.querySelectorAll('.page');
-            pages.forEach(page => page.classList.remove('active'));
-            
-            // Show selected page
-            document.getElementById(pageId).classList.add('active');
-            
-            // Close mobile menu if open
-            const navMenu = document.getElementById('navMenu');
-            navMenu.classList.remove('active');
-            
-            // Scroll to top
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function toggleMobileMenu() {
-            const navMenu = document.getElementById('navMenu');
-            navMenu.classList.toggle('active');
-        }
-
-        // Handle form submission
-        document.querySelector('form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            alert('Thank you for your message! We will get back to you soon.');
-            this.reset();
-        });
-
-        // Add smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-            });
-        });
-    </script>
+  document.querySelectorAll("#menu a").forEach(a => a.addEventListener("click", () => document.getElementById("menu").classList.remove("open")));
+  document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
