@@ -51,7 +51,7 @@
   function card(i) {
     const root = node('article','','card'), media = node('div','','media'), img = node('img');
     const box = node('div','','details'), title = i.model.toLowerCase().startsWith(i.brand.toLowerCase()+' ') ? i.model : i.brand+' '+i.model;
-    img.alt = title; img.loading = 'lazy'; img.decoding = 'async'; img.referrerPolicy = 'no-referrer';
+    img.alt = title; img.loading = homeMode ? 'eager' : 'lazy'; img.decoding = homeMode ? 'sync' : 'async'; img.referrerPolicy = 'no-referrer';
     img.addEventListener('error', () => {root.remove(); if (!fresh.childElementCount) { freshSection.hidden=true;if(!homeMode)$('sort-all-slot').append(sortControl); }
       if (!items.childElementCount && !fresh.childElementCount) {status.textContent = 'Product photos are unavailable right now.'; help.hidden = false;}}, {once:true});
     img.src = i.photo;
