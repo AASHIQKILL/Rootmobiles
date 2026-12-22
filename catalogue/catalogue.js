@@ -141,7 +141,7 @@
     async function loadFresh(){const seq=++freshSeq;freshController?.abort();const signal=(freshController=new AbortController()).signal;clearTimeout(refresh);
       try{const feed=await fetchPage(1,48,signal,'','');if(seq!==freshSeq||signal.aborted||document.hidden)return;
         const unique=new Map();for(const item of distinct(feed.items).filter(x=>x.fresh)){const key=(item.brand+' '+item.model).toLowerCase();if(!unique.has(key))unique.set(key,item)}
-        const arr=[...unique.values()].slice(0,4);fresh.replaceChildren(...arr.map(card));freshSection.hidden=!arr.length;
+        const newest=[...unique.values()],firstByBrand=[],seenBrands=new Set();for(const product of newest){const name=product.brand.toLowerCase();if(!seenBrands.has(name)){seenBrands.add(name);firstByBrand.push(product)}}const arr=[...firstByBrand,...newest.filter(x=>!firstByBrand.includes(x))].slice(0,4);fresh.replaceChildren(...arr.map(card));freshSection.hidden=!arr.length;
         status.textContent=arr.length?'':'No fresh arrivals right now. Explore all current stock.';help.hidden=arr.length>0;
         renderBrands(feed.facets.brands);clearTimeout(expiry);expiry=setTimeout(failFresh,30000);
       }catch{if(seq===freshSeq&&!signal.aborted)failFresh()}
