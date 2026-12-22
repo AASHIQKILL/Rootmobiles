@@ -68,7 +68,7 @@ const data = [
    await page.getByRole('searchbox').fill('not-in-stock');await status('No items match');
    assert(await page.locator('#help').isVisible());
    rows = [{...data[0],photo:'https://other.example/unsafe.png'},{...data[1],sellingPrice:25252}];
-   await page.getByRole('button',{name:'Clear filters'}).click();await status('1 item');
+   await page.getByRole('button',{name:'Clear filters'}).click();await count(1);
    assert.equal(await page.locator('#items .price').textContent(),'₹25,252');
    assert.equal(await page.locator('#items img').count(),1);
    for(const rejected of ['preview','stale','off']) {
