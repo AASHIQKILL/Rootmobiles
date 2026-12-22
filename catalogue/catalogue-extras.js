@@ -8,7 +8,7 @@
   const interest=(type,id)=>window.dispatchEvent(new CustomEvent('root:interest',{detail:{type,id}}));
   const read=(key)=>{try{const r=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(r)?[...new Set(r.filter(idOK))].slice(0,12):[]}catch{return []}};
   const data={saved:read('root-wishlist-v1'),cart:read('root-cart-v1')};
-  const store=()=>{for(const k of Object.keys(data))try{localStorage.setItem(k==='saved'?'root-wishlist-v1':'root-cart-v1',JSON.stringify(data[k]))}catch{}; $('saved-count').textContent=data.saved.length;$('cart-count').textContent=data.cart.length};
+  const store=()=>{for(const k of Object.keys(data))try{localStorage.setItem(k==='saved'?'root-wishlist-v1':'root-cart-v1',JSON.stringify(data[k]))}catch{};for(const [id,count] of [['saved-count',data.saved.length],['cart-count',data.cart.length],['header-cart-count',data.cart.length]]){const el=$(id);if(el){el.textContent=count;el.hidden=count===0}}window.dispatchEvent(new CustomEvent('root:wishlist-change',{detail:{ids:[...data.saved]}}));};
   const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
   const button=(text,fn,cls='sheet-button')=>{const b=el('button',text,cls);b.type='button';b.addEventListener('click',fn);return b};
   const line=(x,n=100)=>typeof x==='string'?x.trim().slice(0,n):'';
@@ -71,6 +71,9 @@
       }catch{if(s===seq){b.disabled=false;notice('Could not recheck stock. Try again.')}}});content.append(b)}
   }
   window.addEventListener('root:product',e=>openProduct(e.detail?.id));
+  let wishToastTimer;
+  window.addEventListener('root:wishlist-toggle',e=>{const id=e.detail?.id;if(!idOK(id))return;const before=data.saved.includes(id);const toast=$('wishlist-toast');if(toast){clearTimeout(wishToastTimer);if(!before&&data.saved.length>=12){toast.textContent='You can save up to 12 products.';toast.hidden=false;wishToastTimer=setTimeout(()=>toast.hidden=true,2500);return}}const after=toggle('saved',id);if(toast){toast.textContent=after?'Saved to wishlist':'Removed from wishlist';toast.hidden=false;wishToastTimer=setTimeout(()=>toast.hidden=true,1800)}});
+  $('header-cart')?.addEventListener('click',()=>openList('cart'));
   $('saved-open').addEventListener('click',()=>openList('saved'));$('cart-open').addEventListener('click',()=>openList('cart'));$('sheet-close').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('close',()=>{interest('detail_close',openedId);++seq;clearInterval(detailTimer);clearTimeout(cartExpiry);mode='';openedId='';updateURL('')});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dialog.open){if(mode==='product'&&openedId)openProduct(openedId);else if(mode==='cart'||mode==='saved')openList(mode)}});
