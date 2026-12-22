@@ -1,0 +1,33 @@
+name: Private homepage browser preview
+on:
+  push:
+    branches: [homepage-mobile-preview-final-ci]
+permissions:
+  contents: read
+jobs:
+  browser-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install chromium --with-deps
+      - run: |
+          node --check catalogue/catalogue.js
+          node --check catalogue/catalogue-extras.js
+          python3 -m http.server 4173 > /tmp/root-home-server.log 2>&1 &
+          node home-preview-test.mjs
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: homepage-visual-verification
+          path: homepage-*-preview.png
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: homepage-current-stock-preview
+          path: homepage-mobile-current-stock.png
+          if-no-files-found: ignore
