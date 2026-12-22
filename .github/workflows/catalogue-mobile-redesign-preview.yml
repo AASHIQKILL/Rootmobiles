@@ -1,0 +1,28 @@
+name: Catalogue mobile redesign preview
+on:
+  push:
+    branches: [catalogue-mobile-redesign-ci]
+permissions:
+  contents: read
+jobs:
+  browser-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node --check catalogue/catalogue.js && node --check catalogue/catalogue-extras.js
+      - run: node tests/catalogue-mobile-redesign.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-redesign-preview
+          path: |
+            mobile-redesign-preview.png
+            mobile-redesign-detail.png
+          if-no-files-found: warn
+          retention-days: 7
