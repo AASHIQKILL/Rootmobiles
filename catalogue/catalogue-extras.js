@@ -24,6 +24,7 @@
   async function get(id){if(!idOK(id))return null;const r=await fetch(api+base+id,{mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',headers:{Accept:'application/json'},signal:AbortSignal.timeout(8000)});
     if(r.status===404)return null;if(!r.ok)throw Error('Stock check failed');return validate(await r.json(),id);}
   function wa(rows){const msg=rows.length===1?'Hi Root Mobiles, is '+[rows[0].title,rows[0].storage,rows[0].colour].filter(Boolean).join(' ')+' at '+money(rows[0].price)+' still available? Ref: '+rows[0].id:'Hi Root Mobiles, I would like to enquire about:\n'+rows.map((x,i)=>`${i+1}. ${[x.title,x.storage,x.colour].filter(Boolean).join(' ')} — ${money(x.price)} (Ref: ${x.id})`).join('\n')+'\nPlease confirm availability and prices.';return 'https://wa.me/'+phone+'?text='+encodeURIComponent(msg)}
+  function priceAlert(i){const name=[i.title,i.storage,i.colour].filter(Boolean).join(' ');const msg='Hi Root Mobiles, please notify me on WhatsApp if the price drops on '+name+'. Current listed price: '+money(i.price)+'. Ref: '+i.id+'. This is a price-alert request for this product.';return 'https://wa.me/'+phone+'?text='+encodeURIComponent(msg)}
   function begin(m,title){interest('detail_close',openedId);clearInterval(detailTimer);clearTimeout(cartExpiry);mode=m;heading.textContent=title;content.replaceChildren(el('p','Checking current stock…','sheet-note'));if(!dialog.open)dialog.showModal();return ++seq}
   function updateURL(id){const u=new URL(location.href);if(id)u.searchParams.set('product',id);else u.searchParams.delete('product');history.replaceState(null,'',u.href)}
   function share(i){const url=website+'?product='+encodeURIComponent(i.id);if(navigator.share){navigator.share({title:i.title,url}).catch(()=>{});return}
@@ -43,14 +44,15 @@
     const actions=el('div',null,'sheet-actions');
     const save=button(data.saved.includes(i.id)?'♥ Saved':'♡ Wishlist',()=>{save.textContent=toggle('saved',i.id)?'♥ Saved':'♡ Wishlist'});
     const cart=button(data.cart.includes(i.id)?'✓ In enquiry cart':'Add to enquiry cart',()=>{cart.textContent=toggle('cart',i.id)?'✓ In enquiry cart':'Add to enquiry cart'});
-    actions.append(save,cart,button('Share product',()=>share(i)));
-    const contact=actionLink([i],'Ask on WhatsApp');const note=el('p','Stock and prices can change. Confirm before visiting.','sheet-note');
+    const alert=el('a','Request price-drop alert','cta');alert.href=priceAlert(i);alert.rel='noopener';
+    actions.append(save,cart,button('Share product',()=>share(i)),alert);
+    const contact=actionLink([i],'Ask on WhatsApp');const note=el('p','Stock and prices can change. Confirm before visiting. Send a price-alert request on WhatsApp to ask our team for updates on this product.','sheet-note');
     content.replaceChildren(image,controls,total,specs,actions,contact,note);interest('detail_open',i.id);
     let last=i;
     detailTimer=setInterval(async()=>{if(document.hidden||!dialog.open||mode!=='product'||openedId!==i.id)return;let s=seq;
       try{const current=await get(i.id);if(s!==seq)return;if(!current){clearInterval(detailTimer);showUnavailable();return}
-        if(current.price!==last.price||current.spec!==last.spec){total.textContent=money(current.price);specs.textContent=current.spec;contact.href=wa([current]);last=current;notice('Stock information refreshed.')}
-      }catch{if(s===seq){clearInterval(detailTimer);contact.removeAttribute('href');interest('detail_close',openedId);notice('Cannot confirm current availability. Reopen this product to check.')}}},22000);
+        if(current.price!==last.price||current.spec!==last.spec||current.title!==last.title){total.textContent=money(current.price);specs.textContent=current.spec;contact.href=wa([current]);alert.href=priceAlert(current);last=current;notice('Stock information refreshed.')}
+      }catch{if(s===seq){clearInterval(detailTimer);contact.removeAttribute('href');alert.removeAttribute('href');interest('detail_close',openedId);notice('Cannot confirm current availability. Reopen this product to check.')}}},22000);
   }
   async function openProduct(id){if(!idOK(id))return;const s=begin('product','Product details');openedId=id;updateURL(id);
     try{const i=await get(id);if(s!==seq)return;if(i)renderProduct(i);else showUnavailable()}catch{if(s===seq)content.replaceChildren(el('p','Unable to check this device right now.','sheet-note'),button('Retry',()=>openProduct(id)))}
