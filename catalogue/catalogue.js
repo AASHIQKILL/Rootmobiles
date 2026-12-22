@@ -49,7 +49,8 @@
     if (spec) box.append(node('p',spec,'spec'));
     const contact = node('a','Ask on WhatsApp','cta');
     contact.href = 'https://wa.me/'+phone+'?text='+encodeURIComponent('Hi Root Mobiles, is '+[title,i.storage,i.colour].filter(Boolean).join(' ')+' at '+rupee.format(i.price)+' still available? Ref: '+i.id);
-    box.append(contact);
+    const detail = node('button','View details','detail-button'); detail.type='button'; detail.addEventListener('click',()=>window.dispatchEvent(new CustomEvent('root:product',{detail:{id:i.id}})));
+    box.append(detail,contact);
     root.append(media,box);
     return root;
   }
@@ -125,3 +126,4 @@
   window.addEventListener('pageshow',e=>{if(e.persisted)load();});
   categoryButtons();load();
 })();
+

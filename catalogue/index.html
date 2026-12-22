@@ -5,14 +5,14 @@
 <meta name="theme-color" content="#101012"><link rel="canonical" href="https://www.rootmobiles.in/catalogue/">
 <title>Shop Phones, Laptops &amp; More in Coimbatore | Root Mobiles</title>
 <meta name="description" content="Browse Root Mobiles stock in Coimbatore by brand and category. See photos, condition, warranty where verified, and INR prices. Ask about a device on WhatsApp.">
-<link rel="stylesheet" href="catalogue.css"><script src="catalogue.js" defer></script>
+<link rel="stylesheet" href="catalogue.css"><script src="catalogue.js" defer></script><script src="catalogue-analytics.js" defer></script><script src="catalogue-extras.js" defer></script>
 </head>
 <body>
 <header><nav class="wrap"><a class="brand" href="../"><span aria-hidden="true">R</span> Root Mobiles</a><a href="https://wa.me/916262090959">Chat on WhatsApp</a></nav></header>
 <main class="wrap">
 <section class="hero"><p class="eyebrow">ROOT MOBILES · COIMBATORE</p><h1>Find your next device.</h1><p>Browse phones, laptops, tablets, consoles and accessories across brands. Ask us on WhatsApp before you visit.</p></section>
 <section><h2>Shop by category</h2><div class="categories" id="categories" aria-label="Categories"></div></section>
-<section id="fresh-section" hidden><h2>Fresh Arrivals</h2><div class="grid" id="fresh"></div></section>
+<section aria-label="Saved products and enquiry cart" class="shopping-tools"><button id="saved-open" type="button">♡ Wishlist <span id="saved-count">0</span></button><button id="cart-open" type="button">Enquiry cart <span id="cart-count">0</span></button></section><section id="fresh-section" hidden><h2>Fresh Arrivals</h2><div class="grid" id="fresh"></div></section>
 <section id="all-stock"><h2>All Stock</h2>
 <form id="filters"><label>Search stock<input id="search" type="search" maxlength="100" placeholder="Try Galaxy, iPhone or 256GB"></label><label>Brand<select id="brand"><option value="">All brands</option></select></label><button class="reset" type="button" id="reset">Clear filters</button></form>
 <div id="status" role="status" aria-live="polite">Loading stock…</div>
@@ -20,6 +20,7 @@
 <div class="grid" id="items"></div>
 <nav id="pages" aria-label="Catalogue pages" hidden><button type="button" id="previous">Previous</button> <span id="page-label"></span> <button type="button" id="next">Next</button></nav>
 <noscript>Turn on JavaScript to browse stock or <a href="https://wa.me/916262090959">ask us on WhatsApp</a>.</noscript>
-</section></main>
-<footer class="wrap"><a href="../">Root Mobiles</a> · Coimbatore <span>Stock and prices can change. Confirm availability before visiting.</span></footer>
+</section></main><dialog id="shop-dialog" aria-labelledby="shop-title"><div class="sheet-head"><h2 id="shop-title">Product details</h2><button type="button" id="sheet-close" aria-label="Close">×</button></div><div id="shop-content" aria-live="polite"></div></dialog>
+<section class="wrap analytics-banner" id="analytics-consent" hidden aria-label="Optional catalogue analytics"><div><strong>Help us improve your shopping experience</strong><p>With your permission, we measure anonymous product viewing time, repeat views, saved items and enquiry-cart actions. No name, phone number or customer profile is linked. Raw viewing activity is kept for up to 14 days. You can decline or withdraw anytime.</p></div><div class="sheet-actions"><button class="sheet-button" id="analytics-allow" type="button">Allow anonymous analytics</button><button class="sheet-button" id="analytics-decline" type="button">Decline</button></div></section><footer class="wrap"><a href="../">Root Mobiles</a> · Coimbatore <span>Stock and prices can change. Confirm availability before visiting.</span> <button class="sheet-button" id="analytics-preferences" type="button">Analytics preferences</button><span id="analytics-status" role="status"></span></footer>
 </body></html>
+

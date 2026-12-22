@@ -24,3 +24,20 @@ form{display:flex;align-items:end;flex-wrap:wrap;gap:10px;margin-bottom:12px} la
 .cta{margin-top:auto;text-decoration:none;font-size:.9rem;font-weight:800;background:var(--accent);color:#151515;padding:9px;border-radius:8px;min-height:44px;display:grid;place-items:center;text-align:center}
 footer{padding-block:20px;border-top:1px solid var(--edge);font-size:.88rem} footer span{display:block;margin-top:6px}
 :focus-visible{outline:3px solid #82ddff;outline-offset:2px}
+
+
+.shopping-tools{display:flex;gap:10px;flex-wrap:wrap}
+.shopping-tools button,.detail-button,.sheet-button,#sheet-close{background:#27272b;border:1px solid #666;border-radius:10px;color:inherit;min-height:44px;padding:9px 12px;font-weight:700}
+.shopping-tools span{background:var(--accent);color:#111;border-radius:99px;padding:1px 7px;margin-left:5px}
+.detail-button{font-size:.9rem;margin-top:auto}.detail-button+.cta{margin-top:0}
+#shop-dialog{width:min(94vw,660px);max-height:90dvh;background:#17171a;border:1px solid #555;color:inherit;border-radius:18px;padding:18px;overflow:auto}
+#shop-dialog::backdrop{background:#080809ba}.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--edge);margin-bottom:12px}
+.sheet-head h2{margin:0}#sheet-close{font-size:1.4rem;min-width:44px;line-height:1}
+.gallery-main{width:100%;height:min(43dvh,360px);object-fit:contain;background:#25252a;border-radius:10px;display:block}
+.gallery-controls,.sheet-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.gallery-controls button{flex:1}
+.gallery-index{align-self:center;color:var(--muted);font-size:.88rem}.cart-row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--edge)}
+.cart-row img{width:72px;height:80px;object-fit:contain;background:#26262a;border-radius:6px}.cart-row div{min-width:0;flex:1;overflow-wrap:anywhere}.cart-row p{margin:2px 0}.cart-row button{flex-shrink:0}.sheet-note{color:var(--muted);font-size:.9rem}
+.share-url{margin:8px 0}.sheet-actions .sheet-button{flex:1}.sheet-actions .cta{flex:1}
+@media(max-width:520px){#shop-dialog{width:100%;max-width:100%;max-height:93dvh;margin:auto 0 0;border-radius:18px 18px 0 0}.sheet-head{position:sticky;top:0;background:#17171a;z-index:2}}
+
+.analytics-banner{border:1px solid #6b5820;border-radius:12px;padding-block:14px;background:#20201a;margin-block:12px 25px}.analytics-banner p{font-size:.92rem;margin:4px 0;color:var(--muted)}#analytics-preferences{margin-top:10px}#analytics-status{font-size:.85rem;color:var(--muted)}
