@@ -5,7 +5,10 @@
   const phone = '916262090959';
   const categories = ['Phones', 'Laptops', 'Tablets', 'Consoles', 'Accessories'];
   const categoryArt = {Phones:'cat-phone',Laptops:'cat-laptop',Tablets:'cat-tablet',Consoles:'cat-game',Accessories:'cat-accessory'};
+  const homeMode=document.body.dataset.home==='true';
   const ranges=[['','All prices',0,Infinity],['under10','Under ₹10K',0,10000],['10to20','₹10K–20K',10000,20000],['20to40','₹20K–40K',20000,40000],['40to60','₹40K–60K',40000,60000],['60plus','₹60K+',60000,Infinity]];
+  const homeRanges=[['under15','Under ₹15K',0,15000],['15to30','₹15K–30K',15000,30000],['30to50','₹30K–50K',30000,50000],['50plus','₹50K+',50000,Infinity]];
+  const allRanges=[...ranges,...homeRanges];
   const $ = id => document.getElementById(id);
   const status = $('status'), items = $('items'), fresh = $('fresh'), freshSection = $('fresh-section'), help = $('help');
   const query = $('search'), brand = $('brand');
@@ -48,8 +51,8 @@
   function card(i) {
     const root = node('article','','card'), media = node('div','','media'), img = node('img');
     const box = node('div','','details'), title = i.model.toLowerCase().startsWith(i.brand.toLowerCase()+' ') ? i.model : i.brand+' '+i.model;
-    img.alt = title; img.loading = 'lazy'; img.decoding = 'async'; img.referrerPolicy = 'no-referrer';
-    img.addEventListener('error', () => {root.remove(); if (!fresh.childElementCount) { freshSection.hidden=true;$('sort-all-slot').append(sortControl); }
+    img.alt = title; img.loading = homeMode ? 'eager' : 'lazy'; img.decoding = homeMode ? 'sync' : 'async'; img.referrerPolicy = 'no-referrer';
+    img.addEventListener('error', () => {root.remove(); if (!fresh.childElementCount) { freshSection.hidden=true;if(!homeMode)$('sort-all-slot').append(sortControl); }
       if (!items.childElementCount && !fresh.childElementCount) {status.textContent = 'Product photos are unavailable right now.'; help.hidden = false;}}, {once:true});
     img.src = i.photo;
     const open=()=>window.dispatchEvent(new CustomEvent('root:product',{detail:{id:i.id}}));
@@ -70,7 +73,7 @@
     }));
   }
   function selectCategory(value){category=value;page=1;$('all-categories').setAttribute('aria-pressed',String(!category));for(const el of $('categories').children)el.setAttribute('aria-pressed',String(el.dataset.category===category));load()}
-  function priceButtons(){ $('price-filters').replaceChildren(...ranges.map(([value,label])=>{const b=node('button',label,'price-chip');b.type='button';b.dataset.range=value;b.setAttribute('aria-pressed',String(value===range));b.addEventListener('click',()=>{range=value;page=1;for(const el of $('price-filters').children)el.setAttribute('aria-pressed',String(el.dataset.range===range));load()});return b}));
+  function priceButtons(){ const extra=homeRanges.find(x=>x[0]===range);$('price-filters').replaceChildren(...(extra?[ranges[0],extra,...ranges.slice(1)]:ranges).map(([value,label])=>{const b=node('button',label,'price-chip');b.type='button';b.dataset.range=value;b.setAttribute('aria-pressed',String(value===range));b.addEventListener('click',()=>{range=value;page=1;priceButtons();load()});return b}));
   }
   function clearCards() {items.replaceChildren();fresh.replaceChildren();freshSection.hidden=true;$('sort-all-slot').append(sortControl);}
   function showUnavailable() {clearCards();pages.hidden = true;status.textContent = 'Live stock is unavailable right now.';help.hidden = false;}
@@ -105,7 +108,7 @@
         // Limit parallel requests and reject inconsistent snapshots instead of silently filtering one page.
         for(let p=2;p<=feed.totalPages;p+=3){const results=await Promise.all(Array.from({length:Math.min(3,feed.totalPages-p+1)},(_,j)=>fetchPage(p+j,lookupLimit,signal,q,b)));for(const f of results){if(f.totalCount!==feed.totalCount||f.totalPages!==feed.totalPages)throw Error('Stock changed while checking');raw.push(...f.items)}}
         if(new Set(raw.map(x=>x?.publicListingId)).size!==feed.totalCount||raw.length!==feed.totalCount)throw Error('Incomplete lookup');
-        const [,,min,max]=ranges.find(x=>x[0]===range)||ranges[0];
+        const [,,min,max]=allRanges.find(x=>x[0]===range)||ranges[0];
         let filtered=raw.map(listing).filter(Boolean).filter(i=>i.price>=min&&i.price<max);
         if(sort.value==='price-asc')filtered.sort((a,b)=>a.price-b.price||a.id.localeCompare(b.id));
         if(sort.value==='price-desc')filtered.sort((a,b)=>b.price-a.price||a.id.localeCompare(b.id));
@@ -127,6 +130,52 @@
       help.hidden=found.length>0;clearTimeout(expires);expires=setTimeout(showUnavailable,30000);refresh=setTimeout(()=>load(true),22000);
     }catch{if(id===request&&!signal.aborted){clearTimeout(expires);showUnavailable();refresh=setTimeout(()=>load(true),22000);}}
   }
+  function homePage(){
+    const hstatus=$('home-search-status'), results=$('home-results'), brands=$('home-brands'), searchAll=$('search-all');
+    const recentSection=$('home-recent'),recentGrid=$('recent-items'),clearRecent=$('clear-recent');
+    let freshController,searchController,recentController,freshSeq=0,searchSeq=0,recentSeq=0,timer,expiry,searchExpiry,recentExpiry,refresh;
+    const distinct=rows=>[...new Map(rows.map(listing).filter(Boolean).map(x=>[x.id,x])).values()];
+    function renderBrands(facets){const names=[...new Set(facets.map(o=>line(o?.name,60)).filter(Boolean))].sort((a,b)=>a.localeCompare(b));if(!names.length)return;
+      brands.replaceChildren(...names.map(name=>{const a=node('a',name);a.href='./catalogue/?brand='+encodeURIComponent(name);return a}));}
+    function failFresh(){fresh.replaceChildren();status.textContent='Live stock is unavailable right now.';help.hidden=false;freshSection.hidden=true;}
+    async function loadFresh(){const seq=++freshSeq;freshController?.abort();const signal=(freshController=new AbortController()).signal;clearTimeout(refresh);
+      try{const feed=await fetchPage(1,48,signal,'','');if(seq!==freshSeq||signal.aborted||document.hidden)return;
+        const unique=new Map();for(const item of distinct(feed.items).filter(x=>x.fresh)){const key=(item.brand+' '+item.model).toLowerCase();if(!unique.has(key))unique.set(key,item)}
+        const newest=[...unique.values()],firstByBrand=[],seenBrands=new Set();for(const product of newest){const name=product.brand.toLowerCase();if(!seenBrands.has(name)){seenBrands.add(name);firstByBrand.push(product)}}const arr=[...firstByBrand,...newest.filter(x=>!firstByBrand.includes(x))].slice(0,4);fresh.replaceChildren(...arr.map(card));freshSection.hidden=!arr.length;
+        status.textContent=arr.length?'':'No fresh arrivals right now. Explore all current stock.';help.hidden=arr.length>0;
+        renderBrands(feed.facets.brands);clearTimeout(expiry);expiry=setTimeout(failFresh,30000);
+      }catch{if(seq===freshSeq&&!signal.aborted)failFresh()}
+      if(seq===freshSeq&&!document.hidden)refresh=setTimeout(()=>{loadFresh();loadRecent()},22000);
+    }
+    function clearSearch(){++searchSeq;searchController?.abort();clearTimeout(searchExpiry);items.replaceChildren();results.hidden=true;}
+    async function runSearch(){const q=query.value.trim();if(!q){clearSearch();return}const seq=++searchSeq;searchController?.abort();const signal=(searchController=new AbortController()).signal;
+      results.hidden=false;items.replaceChildren();hstatus.textContent='Checking current stock…';searchAll.href='./catalogue/?q='+encodeURIComponent(q);
+      try{const f=await fetchPage(1,8,signal,q,'');if(seq!==searchSeq||signal.aborted||document.hidden)return;const rows=distinct(f.items).slice(0,4);
+        items.replaceChildren(...rows.map(card));hstatus.textContent=rows.length?f.totalCount.toLocaleString('en-IN')+' matching '+(f.totalCount===1?'item':'items'):'No available devices match that search.';clearTimeout(searchExpiry);searchExpiry=setTimeout(()=>{items.replaceChildren();hstatus.textContent='Search results expired. View all to check current stock.'},30000);
+      }catch{if(seq===searchSeq&&!signal.aborted)hstatus.textContent='Unable to check stock. Try exploring the catalogue.'}}
+    query.addEventListener('input',()=>{clearTimeout(timer);++searchSeq;searchController?.abort();clearTimeout(searchExpiry);if(!query.value.trim()){clearSearch();return}timer=setTimeout(runSearch,260)});
+    const recentIds=()=>{try{const a=JSON.parse(sessionStorage.getItem('root-recent-v1')||'[]');return Array.isArray(a)?[...new Set(a.filter(id=>typeof id==='string'&&/^RM-CAT-[A-F0-9]{12}$/.test(id)))].slice(0,4):[]}catch{return []}};
+    async function loadRecent(){const ids=recentIds(),seq=++recentSeq;recentController?.abort();clearTimeout(recentExpiry);recentGrid.replaceChildren();recentSection.hidden=true;if(!ids.length)return;
+      const signal=(recentController=new AbortController()).signal;
+      try{const rows=await Promise.all(ids.map(async id=>{const r=await fetch(origin+listPath+'/items/'+id,{mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',headers:{Accept:'application/json'},signal:AbortSignal.any([signal,AbortSignal.timeout(8000)])});if(!r.ok)return null;const d=await r.json();if(d.version!=='1.0'||d.previewOnly!==false||d.combinedCatalogue!==true||d.whatsappEnabled!==true||d.targetSite!=='https://www.rootmobiles.in'||d.item?.publicListingId!==id)return null;return listing(d.item)}));
+        if(seq!==recentSeq||signal.aborted||document.hidden)return;const valid=rows.filter(Boolean);recentGrid.replaceChildren(...valid.map(card));recentSection.hidden=!valid.length;recentExpiry=setTimeout(()=>{recentGrid.replaceChildren();recentSection.hidden=true},30000)
+      }catch{}
+    }
+    clearRecent.addEventListener('click',()=>{try{sessionStorage.removeItem('root-recent-v1')}catch{}loadRecent()});
+    window.addEventListener('root:recent-change',loadRecent);
+    function pause(){++freshSeq;++recentSeq;freshController?.abort();recentController?.abort();clearTimeout(timer);clearTimeout(refresh);clearTimeout(expiry);clearTimeout(recentExpiry);clearSearch();fresh.replaceChildren();recentGrid.replaceChildren();recentSection.hidden=true;}
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else{loadFresh();loadRecent();if(query.value.trim())runSearch()}});
+    window.addEventListener('pagehide',pause);window.addEventListener('pageshow',e=>{if(e.persisted){loadFresh();loadRecent();if(query.value.trim())runSearch()}});
+    loadFresh();loadRecent();
+  }
+  if(homeMode){homePage();return}
+  const initial=new URL(location.href).searchParams;
+  query.value=line(initial.get('q'),100);
+  const initialBrand=line(initial.get('brand'),60);if(initialBrand){brand.append(new Option(initialBrand,initialBrand));brand.value=initialBrand}
+  if(categories.includes(initial.get('category')))category=initial.get('category');
+  if(allRanges.some(x=>x[0]===initial.get('range')))range=initial.get('range');
+  if(brand.value)$('filter-panel').hidden=false;
+  if(brand.value)$('filter-toggle').setAttribute('aria-expanded','true');
   $('filters').addEventListener('submit',e=>{e.preventDefault();page=1;load();});
   query.addEventListener('input',()=>{clearTimeout(debounce);debounce=setTimeout(()=>{page=1;load();},250);});
   brand.addEventListener('change',()=>{page=1;load();});

@@ -48,6 +48,7 @@
     actions.append(save,cart,button('Share product',()=>share(i)),alert);
     const contact=actionLink([i],'Ask on WhatsApp');const note=el('p','Stock and prices can change. Confirm before visiting. Send a price-alert request on WhatsApp to ask our team for updates on this product.','sheet-note');
     content.replaceChildren(image,controls,total,specs,actions,contact,note);interest('detail_open',i.id);
+    try{const key='root-recent-v1',old=JSON.parse(sessionStorage.getItem(key)||'[]'),recent=[i.id,...(Array.isArray(old)?old.filter(x=>idOK(x)&&x!==i.id):[])].slice(0,4);sessionStorage.setItem(key,JSON.stringify(recent));window.dispatchEvent(new CustomEvent('root:recent-change'))}catch{}
     let last=i;
     detailTimer=setInterval(async()=>{if(document.hidden||!dialog.open||mode!=='product'||openedId!==i.id)return;let s=seq;
       try{const current=await get(i.id);if(s!==seq)return;if(!current){clearInterval(detailTimer);showUnavailable();return}
