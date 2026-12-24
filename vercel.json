@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    {"source": "/discover", "destination": "/api/discover?mode=directory"},
+    {"source": "/product/:id", "destination": "/api/discover?mode=product&id=:id"},
+    {"source": "/product-sitemap.xml", "destination": "/api/discover?mode=sitemap"}
+  ]
+}
