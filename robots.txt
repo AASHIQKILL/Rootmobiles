@@ -2,3 +2,4 @@ User-agent: *
 Disallow:
 
 Sitemap: https://www.rootmobiles.in/sitemap.xml
+Sitemap: https://www.rootmobiles.in/product-sitemap.xml
