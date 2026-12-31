@@ -83,7 +83,48 @@
   function updateHelp(key){if(homeMode)return;help.href=categoryContact(key);help.textContent='Ask about '+categoryLabel(key).toLowerCase()+' on WhatsApp';}
   function showUnavailable() {clearCards();pages.hidden = true;status.textContent = 'Live stock is unavailable right now.';updateHelp(category);help.hidden = false;}
   function showEnquiry(message){clearCards();pages.hidden=true;$('all-title').textContent=categoryLabel(category);status.textContent=message;updateHelp(category);help.hidden=false;}
-  function setupExpansion(){document.querySelectorAll('.category-expand').forEach(btn=>btn.addEventListener('click',()=>{const target=$(btn.getAttribute('aria-controls'));const expanded=btn.getAttribute('aria-expanded')!=='true';btn.setAttribute('aria-expanded',String(expanded));btn.textContent=expanded?'Show less':'View all';target.classList.toggle('category-expanded',expanded);if(!expanded)target.scrollLeft=0;}));}
+  function setupExpansion(){
+    document.querySelectorAll('.category-expand').forEach(btn=>{
+      const row=$(btn.getAttribute('aria-controls'));
+      if(!row)return;
+      const controls=node('div','','category-scroll-controls');
+      const prev=node('button','‹','category-scroll-arrow');prev.type='button';prev.setAttribute('aria-label','Scroll categories left');prev.setAttribute('aria-controls',row.id);
+      const next=node('button','›','category-scroll-arrow');next.type='button';next.setAttribute('aria-label','Scroll categories right');next.setAttribute('aria-controls',row.id);
+      const center=node('div','','category-scroll-center');
+      const hint=node('span','Swipe to explore','category-scroll-hint');hint.setAttribute('aria-hidden','true');
+      const track=node('div','','category-scroll-track');track.setAttribute('aria-hidden','true');
+      const thumb=node('span','','category-scroll-thumb');track.append(thumb);center.append(hint,track);
+      controls.append(prev,center,next);row.after(controls);
+      function update(){
+        const max=row.scrollWidth-row.clientWidth;
+        const expanded=row.classList.contains('category-expanded');
+        controls.hidden=expanded||max<=2;
+        const x=Math.min(Math.max(row.scrollLeft,0),Math.max(max,0));
+        prev.disabled=x<=2;next.disabled=max<=2||x>=max-2;
+        const width=Math.min(row.clientWidth/Math.max(row.scrollWidth,1),1)*100;
+        thumb.style.width=width+'%';thumb.style.left=(max>0?x/max*(100-width):0)+'%';
+      }
+      function move(direction){
+        const tile=row.firstElementChild;
+        const gap=parseFloat(getComputedStyle(row).columnGap)||0;
+        const step=tile?Math.max(tile.offsetWidth+gap,1):row.clientWidth;
+        const distance=step*Math.max(1,Math.floor(row.clientWidth/step)-1);
+        row.scrollBy({left:direction*distance,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+      }
+      prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
+      row.addEventListener('scroll',update,{passive:true});
+      window.addEventListener('resize',update,{passive:true});
+      if('ResizeObserver' in window)new ResizeObserver(update).observe(row);
+      new MutationObserver(()=>requestAnimationFrame(update)).observe(row,{childList:true});
+      btn.addEventListener('click',()=>{
+        const expanded=btn.getAttribute('aria-expanded')!=='true';
+        btn.setAttribute('aria-expanded',String(expanded));btn.textContent=expanded?'Show less':'View all';
+        row.classList.toggle('category-expanded',expanded);if(!expanded)row.scrollLeft=0;
+        requestAnimationFrame(update);
+      });
+      requestAnimationFrame(update);
+    });
+  }
 
   function addBrands(facets) {
     const options = new Set(facets.map(o=>line(o?.name,60)).filter(Boolean));
