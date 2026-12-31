@@ -1,5 +1,7 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from PIL import Image
+from io import BytesIO
 import http.server, threading, json, time, urllib.parse, datetime, os
 root=Path(__file__).resolve().parents[1];os.chdir(root);Path('/tmp/rootie-cat').mkdir(exist_ok=True)
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -42,7 +44,16 @@ with sync_playwright() as pw:
  ctx=browser.new_context(viewport={'width':390,'height':844},device_scale_factor=2,is_mobile=True,has_touch=True)
  page=ctx.new_page();ctx.route('https://rootmobiles.co.in/api/**',route_handler);ctx.route('https://wa.me/**',lambda r:r.abort());errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
  def go(path):page.goto(base+path,wait_until='domcontentloaded');page.wait_for_timeout(350)
- go('/');page.get_by_role('button',name='View all',exact=True).click();assert page.locator('#home-categories a').count()==12;assert page.locator('#home-categories').evaluate('(e)=>e.scrollWidth<=e.clientWidth+1');assert page.locator('body').evaluate('(e)=>e.scrollWidth<=window.innerWidth+1')
+ go('/');row=page.locator('#home-categories');left=page.get_by_role('button',name='Scroll categories left');right=page.get_by_role('button',name='Scroll categories right');assert left.is_disabled() and right.is_enabled()
+ section=page.locator('.shop-categories');frames=[Image.open(BytesIO(section.screenshot(scale='css'))).convert('RGB')]
+ right.click();positions=[]
+ for _ in range(8):
+  positions.append(row.evaluate('(e)=>e.scrollLeft'));frames.append(Image.open(BytesIO(section.screenshot(scale='css'))).convert('RGB'));page.wait_for_timeout(40)
+ page.wait_for_timeout(700);assert row.evaluate('(e)=>e.scrollLeft')>0 and left.is_enabled();assert len(set(positions))>1
+ frames.append(Image.open(BytesIO(section.screenshot(scale='css'))).convert('RGB'));frames[0].save('/tmp/rootie-cat/category-scroll.gif',save_all=True,append_images=frames[1:],duration=[800]+[100]*(len(frames)-2)+[1000],loop=0)
+ page.locator('.shop-categories').screenshot(path='/tmp/rootie-cat/category-scroll-after.png')
+ left.click();page.wait_for_timeout(600);assert row.evaluate('(e)=>e.scrollLeft')<=2 and left.is_disabled();print('PASS mobile smooth carousel arrows and frame sequence')
+ page.get_by_role('button',name='View all',exact=True).click();assert not right.is_visible();assert page.locator('#home-categories a').count()==12;assert page.locator('#home-categories').evaluate('(e)=>e.scrollWidth<=e.clientWidth+1');assert page.locator('body').evaluate('(e)=>e.scrollWidth<=window.innerWidth+1')
  page.locator('#home-categories').screenshot(path='/tmp/rootie-cat/home-categories.png');print('PASS mobile homepage category layout')
  page.get_by_role('link',name='Smartwatches',exact=True).click();page.wait_for_timeout(400);assert 'not confirmed' in page.locator('#status').inner_text();assert page.locator('#items article').count()==0;assert 'Please reply here' in urllib.parse.unquote(page.locator('#help').get_attribute('href'))
  print('PASS legacy facet does not pretend stock is empty or show unfiltered phones')
@@ -53,7 +64,7 @@ with sync_playwright() as pw:
  go('/catalogue/?product='+parts['publicListingId']);assert 'no longer available' in page.locator('#shop-content').inner_text();print('PASS pending retail policy parts hidden in browse and exact detail')
  state['rows']=[x for x in state['rows'] if x!=phone];go('/catalogue/?product='+phone['publicListingId']);assert 'no longer available' in page.locator('#shop-content').inner_text();print('PASS sold/reserved fixture removed')
  go('/catalogue/?category=Speakers');assert 'Speaker test fixture' in page.locator('.card-title').inner_text();state['fail']=True;page.reload();page.wait_for_timeout(350);assert 'Live stock is unavailable' in page.locator('#status').inner_text();assert page.locator('.card').count()==0;print('PASS fail-closed outage')
- state.update(fail=False,rows=[phone,watch,game,accessory,speaker]);go('/catalogue/');page.get_by_role('button',name='View all',exact=True).click();assert page.locator('#categories button').count()==12;page.screenshot(path='/tmp/rootie-cat/catalogue-preview.png');print('PASS preview rendered; test fixture products only')
+ state.update(fail=False,rows=[phone,watch,game,accessory,speaker]);go('/catalogue/');page.emulate_media(reduced_motion='reduce');page.get_by_role('button',name='Scroll categories right').click();assert page.locator('#categories').evaluate('(e)=>e.scrollLeft')>0;page.get_by_role('button',name='Scroll categories left').click();assert page.locator('#categories').evaluate('(e)=>e.scrollLeft')<=2;print('PASS reduced-motion catalogue controls');page.get_by_role('button',name='View all',exact=True).click();assert page.locator('#categories button').count()==12;page.screenshot(path='/tmp/rootie-cat/catalogue-preview.png');print('PASS preview rendered; test fixture products only')
  assert not errors,errors
  browser.close()
 server.shutdown()
