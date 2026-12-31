@@ -18,3 +18,30 @@ footer{margin-top:4px;border-top:1px solid var(--edge);padding-block:20px;color:
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
 .wishlist-toast{position:fixed;z-index:20;bottom:calc(var(--nav-height) + env(safe-area-inset-bottom) + 12px);left:50%;transform:translateX(-50%);background:#101010;color:white;font-size:.84rem;font-weight:700;padding:10px 16px;border-radius:12px;box-shadow:0 3px 12px #0003;max-width:90vw;white-space:nowrap;pointer-events:none}
+
+/* Category expansion: keep large touch targets and scroll locally instead of widening the page. */
+.categories,.category-links{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 28px)/5);grid-template-columns:none;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;padding-bottom:6px; scrollbar-width:thin;scrollbar-color:#f1c400 #ececec}
+.categories>*,.category-links>*{scroll-snap-align:start;min-width:0}
+.categories.category-expanded,.category-links.category-expanded{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-columns:auto;overflow:visible}
+.categories button,.category-links a{font-size:clamp(.62rem,2.8vw,.95rem);line-height:1.12;min-height:84px;overflow-wrap:anywhere;text-align:center}
+.category-expand{white-space:nowrap;font-weight:800;min-height:36px}
+@media(min-width:680px){.categories,.category-links{grid-auto-columns:calc((100% - 60px)/6)}.categories.category-expanded,.category-links.category-expanded{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* A visible half tile, touch swipe and accessible horizontal paging. */
+.categories:not(.category-expanded),.category-links:not(.category-expanded){grid-auto-columns:calc((100% - 28px)/4.5);scrollbar-width:none;padding-bottom:4px;scroll-snap-type:x proximity}
+.categories:not(.category-expanded)::-webkit-scrollbar,.category-links:not(.category-expanded)::-webkit-scrollbar{display:none}
+.category-scroll-controls{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:0 1px 2px;margin-top:3px}
+.category-scroll-controls[hidden]{display:none!important}
+.category-scroll-arrow{border:1px solid #f0ce35;background:#ffdc28;color:#111;border-radius:50%;width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;font-size:29px;font-weight:750;line-height:1;padding:0;transition:background .18s ease,transform .18s ease}
+.category-scroll-arrow:not(:disabled):active{transform:scale(.9);background:#ffd000}
+.category-scroll-arrow:disabled{background:#f4f4f4;border-color:#e7e7e7;color:#aaa}
+.category-scroll-arrow:focus-visible{outline:2px solid #111;outline-offset:2px}
+.category-scroll-center{display:flex;flex:1;max-width:180px;min-width:0;flex-direction:column;align-items:center;gap:4px}
+.category-scroll-hint{font-size:.66rem;font-weight:750;color:#626262;letter-spacing:.025em}
+.category-scroll-track{height:4px;position:relative;overflow:hidden;background:#e9e9e9;border-radius:10px;width:100%}
+.category-scroll-thumb{display:block;position:absolute;top:0;height:100%;background:#f2c500;border-radius:10px}
+@media(min-width:680px){.categories:not(.category-expanded),.category-links:not(.category-expanded){grid-auto-columns:calc((100% - 60px)/6.5)}}
+@media(prefers-reduced-motion:reduce){.category-scroll-arrow{transition:none}}
+
+/* Keep long category names readable without orphan letters on small screens. */
+.categories button[data-category=Watches] span,.category-links a[data-category=Watches] strong{font-size:.85em;overflow-wrap:normal;word-break:normal}
