@@ -18,3 +18,11 @@ footer{margin-top:4px;border-top:1px solid var(--edge);padding-block:20px;color:
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
 .wishlist-toast{position:fixed;z-index:20;bottom:calc(var(--nav-height) + env(safe-area-inset-bottom) + 12px);left:50%;transform:translateX(-50%);background:#101010;color:white;font-size:.84rem;font-weight:700;padding:10px 16px;border-radius:12px;box-shadow:0 3px 12px #0003;max-width:90vw;white-space:nowrap;pointer-events:none}
+
+/* Category expansion: keep large touch targets and scroll locally instead of widening the page. */
+.categories,.category-links{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 28px)/5);grid-template-columns:none;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;padding-bottom:6px; scrollbar-width:thin;scrollbar-color:#f1c400 #ececec}
+.categories>*,.category-links>*{scroll-snap-align:start;min-width:0}
+.categories.category-expanded,.category-links.category-expanded{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-columns:auto;overflow:visible}
+.categories button,.category-links a{font-size:clamp(.62rem,2.8vw,.95rem);line-height:1.12;min-height:84px;overflow-wrap:anywhere;text-align:center}
+.category-expand{white-space:nowrap;font-weight:800;min-height:36px}
+@media(min-width:680px){.categories,.category-links{grid-auto-columns:calc((100% - 60px)/6)}.categories.category-expanded,.category-links.category-expanded{grid-template-columns:repeat(6,minmax(0,1fr))}}
