@@ -44,7 +44,8 @@ with sync_playwright() as pw:
  ctx=browser.new_context(viewport={'width':390,'height':844},device_scale_factor=2,is_mobile=True,has_touch=True)
  page=ctx.new_page();ctx.route('https://rootmobiles.co.in/api/**',route_handler);ctx.route('https://wa.me/**',lambda r:r.abort());errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
  def go(path):page.goto(base+path,wait_until='domcontentloaded');page.wait_for_timeout(350)
- go('/');row=page.locator('#home-categories');left=page.get_by_role('button',name='Scroll categories left');right=page.get_by_role('button',name='Scroll categories right');assert left.is_disabled() and right.is_enabled()
+ go('/');search=page.locator('.home-search').bounding_box();cats=page.locator('.shop-categories').bounding_box();hero=page.locator('.home-hero').bounding_box();assert search['y']+search['height']<=cats['y'] and cats['y']+cats['height']<=hero['y'];assert cats['y']+cats['height']<844;page.screenshot(path='/tmp/rootie-cat/home-top-preview.png');print('PASS category carousel directly beneath search, above hero, on first mobile viewport')
+ row=page.locator('#home-categories');left=page.get_by_role('button',name='Scroll categories left');right=page.get_by_role('button',name='Scroll categories right');assert left.is_disabled() and right.is_enabled()
  section=page.locator('.shop-categories');frames=[Image.open(BytesIO(section.screenshot(scale='css'))).convert('RGB')]
  right.click();positions=[]
  for _ in range(8):
