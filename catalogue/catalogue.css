@@ -42,3 +42,6 @@ footer{margin-top:4px;border-top:1px solid var(--edge);padding-block:20px;color:
 .category-scroll-thumb{display:block;position:absolute;top:0;height:100%;background:#f2c500;border-radius:10px}
 @media(min-width:680px){.categories:not(.category-expanded),.category-links:not(.category-expanded){grid-auto-columns:calc((100% - 60px)/6.5)}}
 @media(prefers-reduced-motion:reduce){.category-scroll-arrow{transition:none}}
+
+/* Keep long category names readable without orphan letters on small screens. */
+.categories button[data-category=Watches] span,.category-links a[data-category=Watches] strong{font-size:.85em;overflow-wrap:normal;word-break:normal}
