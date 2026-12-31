@@ -53,7 +53,7 @@ with sync_playwright() as pw:
  frames.append(Image.open(BytesIO(section.screenshot(scale='css'))).convert('RGB'));frames[0].save('/tmp/rootie-cat/category-scroll.gif',save_all=True,append_images=frames[1:],duration=[800]+[100]*(len(frames)-2)+[1000],loop=0)
  page.locator('.shop-categories').screenshot(path='/tmp/rootie-cat/category-scroll-after.png')
  left.click();page.wait_for_timeout(600);assert row.evaluate('(e)=>e.scrollLeft')<=2 and left.is_disabled();print('PASS mobile smooth carousel arrows and frame sequence')
- page.get_by_role('button',name='View all',exact=True).click();assert not right.is_visible();assert page.locator('#home-categories a').count()==12;assert page.locator('#home-categories').evaluate('(e)=>e.scrollWidth<=e.clientWidth+1');assert page.locator('body').evaluate('(e)=>e.scrollWidth<=window.innerWidth+1')
+ page.get_by_role('button',name='View all',exact=True).click();page.wait_for_timeout(120);assert not right.is_visible();assert page.locator('#home-categories a').count()==12;assert page.locator('#home-categories').evaluate('(e)=>e.scrollWidth<=e.clientWidth+1');assert page.locator('body').evaluate('(e)=>e.scrollWidth<=window.innerWidth+1')
  page.locator('#home-categories').screenshot(path='/tmp/rootie-cat/home-categories.png');print('PASS mobile homepage category layout')
  page.get_by_role('link',name='Smartwatches',exact=True).click();page.wait_for_timeout(400);assert 'not confirmed' in page.locator('#status').inner_text();assert page.locator('#items article').count()==0;assert 'Please reply here' in urllib.parse.unquote(page.locator('#help').get_attribute('href'))
  print('PASS legacy facet does not pretend stock is empty or show unfiltered phones')
