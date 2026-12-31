@@ -14,7 +14,7 @@
   const line=(x,n=100)=>typeof x==='string'?x.trim().slice(0,n):'';
   function photoURL(input){try{if(typeof input!=='string'||input.length>4096)return '';const u=new URL(input,api);return u.origin===api&&!u.username&&!u.password&&!u.search&&!u.hash&&/^\/api\/public\/catalogue\/photos\/[A-Za-z0-9_.~-]+$/.test(u.pathname)?u.href:''}catch{return ''}}
   function validate(d,id){if(!d||d.version!=='1.0'||d.previewOnly!==false||d.combinedCatalogue!==true||d.whatsappEnabled!==true||d.targetSite!=='https://www.rootmobiles.in')return null;
-    const x=d.item;if(!x||x.publicListingId!==id||x.currency!=='INR'||!Number.isSafeInteger(x.sellingPrice)||x.sellingPrice<=0)return null;
+    const x=d.item;if(!x||x.publicListingId!==id||!window.RootCatalogueCategories.some(c=>c.key===x.category&&c.browse)||x.currency!=='INR'||!Number.isSafeInteger(x.sellingPrice)||x.sellingPrice<=0)return null;
     const brand=line(x.brand,60),model=line(x.model),photo=photoURL(x.photo);if(!brand||!model||!photo)return null;
     const photos=[...new Set([photo,...(Array.isArray(x.photos)?x.photos.slice(0,20).map(a=>photoURL(a?.url)).filter(Boolean):[])])];
     const title=model.toLowerCase().startsWith(brand.toLowerCase()+' ')?model:brand+' '+model;
